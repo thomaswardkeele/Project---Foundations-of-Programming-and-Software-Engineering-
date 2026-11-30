@@ -4,6 +4,14 @@ import csv
 import os
 import math
 
+from budget_tracker import(
+    income_1,
+    expense1,
+    budget_summary
+
+
+)
+
 #main window
 root = tk.Tk()
 root.geometry("350x350")
@@ -25,7 +33,7 @@ def heading(text):
 def button(text,function):
     tk.Button
     (   root,
-    
+        text = text
         font = ("Arial, 12"),
         width=25
         command = function 
@@ -36,11 +44,24 @@ def button(text,function):
 def menu_1():
     menuclear()
 
-    heading("Welcome to Bidget Tracker")
+    heading("Welcome to Budget Tracker")
 
-    button("Add Income" ,
+    button("Add Income" , income_1)
+    button("Add Expense", expense1)  
+    button("View Budget Summary", budget_summary )         
+    button("Exit", root.destory)
 
+def income1_gui():
+    menuclear()
 
+    heading("what type of income is this?")
 
+    button("Salary" , 
+           lambda: amount_input("Income","Salary", income_1))
+    button ("Other Income",
+            lambda: amount_input("Income", "Salary", income_1))
+    button ("Back", first_menu)
+    
+            
 
 root.mainloop()
