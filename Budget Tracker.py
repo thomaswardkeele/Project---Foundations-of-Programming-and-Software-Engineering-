@@ -69,7 +69,7 @@ def first_menu():
 
     #Functions to be called on: 
 
-    # Adding incomes by naviating through the second income menu option 
+# Adding incomes by naviating through the second income menu option 
 def income_1():
         print("Please first enter your income.")
         print("What type of income is this?")
