@@ -68,12 +68,12 @@ def expense1_gui():
 
     heading("What type of Expense is this?")
 
-    button("House Utilities", housing bills)
-    button("Personal Expenses", personalexpenses)
-    button("Leisure", leisure)
-    button("Savings", savings)
+    button("House Utilities", housing_bills)
+    button("Personal Expenses", personal_bills)
+    button("Leisure", leisure_bills)
+    button("Savings", savings_menu)
 
-    button ("Back", first_menu)
+    button ("Back", menu_1)
 
 #Housing Bills 
 
@@ -95,7 +95,7 @@ def housing_bills():
     button("Other Expense",
         lambda: amount_input("Expense","Rent", housing_bills))   
 
-    button ("Back", expense1)
+    button ("Back", expense1_gui)
 
 #Personal Bills
 
@@ -122,7 +122,28 @@ def personal_bills():
 def leisure_bills():
     menuclear():
 
+    heading ("leisure_bills")
 
+    button("Eating/ Drinking Out",
+           lambda:amount_input("Expense", "Entertainment", leisure_bills))
+    button("Clothes",
+               lambda:amount_input("Expense", "Clothes", leisure_bills))
+    button("Hobbies",
+               lambda:amount_input("Expense", "Hobbies", leisure_bills))
+    button("Other",
+               lambda:amount_input("Expense", "Other", leisure_bills))
+
+    button("Back", expense1_gui)
+
+#Savings Menu
+
+def savings_menu():
+    amount_input("Expense", "Savings", expense1,True)
+
+#Other expenses menu
+
+def otherexpense_menu():
+    amount_input("Expense", "Savings", expense1,True)
     
 
 
