@@ -23,7 +23,7 @@ def savedata(amount, transaction_type ,category):
 
 #Reading CSV
 
-def viewbudget():
+def budget_summary():
     incometotal = 0.0
     expensetotal = 0.0
     
@@ -130,7 +130,7 @@ def expense1():
 
 def housing_bills():
 
-        print("what type of housing bill is this?")
+        print("What type of housing bill is this?")
         print("Please select an option from the menu below using the numbers between 1-6. ")
         print("\n1 Rent,\n2 Electricity,\n3 Gas, \n4 Council Tax, \n5 Water, \n6 Other ")
 
@@ -180,7 +180,7 @@ def housing_bills():
 
 def personal_bills():
 
-        print("what type of personal bill is this?")
+        print("What type of personal bill is this?")
         print("Please select an option from the menu below using the numbers")
         print("\n1 Phone, \n2 Fuel, \n3 Subscriptions, \n4 Food \n5 Other")
 
@@ -219,7 +219,7 @@ def personal_bills():
 
 def leisure_bills():
 
-        print("what type of leisure bill is this?")
+        print("What type of leisure bill is this?")
         print("Please select an option from the menu below using the numbers between 1-4")
         print("\n1 Eating/Drinking out, \n2 Clothes, \n3 Hobbies, \n4 Other")
 
@@ -295,7 +295,7 @@ while True:
     elif menu == "3":
         print("You have selected View Budget Summary")
         print("\n")
-        viewbudget()
+        budget_summary()
 
         
         
