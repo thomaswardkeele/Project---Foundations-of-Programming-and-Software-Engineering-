@@ -267,17 +267,18 @@ def otherexpense():
         print ("£" + str(others) + "0" + " " + ": " + otherscomment + " has been put into Other Expenses")
 
 #Navigation menu
-intro()
+if __name__ == "__main__":
+    intro()
 
-while True:
-    print("")
-    first_menu()
+    while True:
+        print("")
+        first_menu()
 
-    menu = input("")
+        menu = input("")
 
-    if menu == "1":
+        if menu == "1":
             income_1()
-    elif menu == "2":
+        elif menu == "2":
             expense_choice = expense1()
             
             if expense_choice == "1":
@@ -292,16 +293,19 @@ while True:
                 print("Returning to main menu")
                 continue
 
-    elif menu == "3":
-        print("You have selected View Budget Summary")
-        print("\n")
-        budget_summary()
+        elif menu == "3":
+            print("You have selected View Budget Summary")
+            print("\n")
+            budget_summary()
 
         
         
-    elif menu == "4":
-        print("You have exited Budget Tracker!")
-        break
-    else:
-        print("Invalid valid option. Returning to main menu.")
-        continue
+        elif menu == "4":
+            print("You have exited Budget Tracker!")
+            break
+        else:
+            print("Invalid valid option. Returning to main menu.")
+            continue
+
+    
+    first_menu()
