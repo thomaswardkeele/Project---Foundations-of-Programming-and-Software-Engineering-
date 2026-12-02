@@ -1,17 +1,40 @@
-import tkinter as tk
-from tkinter import messagebox
 import csv
-import math
+import io
+import os
+import tkinter as tk
+from datetime import date
 from unicodedata import category
 
 from budget_tracker import(
-    income_1,
-    expense1,
-    budget_summary,
-    savedata
-
-
+    savedata, budget_summary as viewbudget
 )
+from tkinter import messagebox
+from contextlib import redirect_stdout
+
+
+
+
+
+
+CSV_FILE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "budgettracker.csv"
+)
+print(CSV_FILE)
+
+def savedata(amount, transaction_type, category):
+
+    transaction_date = date.today().strftime("%d/%m/%Y") # copied from budget_tracker.py
+
+    with open(CSV_FILE, mode="a", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow([
+            amount,
+            transaction_type,
+            category,
+            transaction_date
+        ])
+
 
 #main window
 root = tk.Tk()
@@ -32,13 +55,13 @@ def heading(text):
 #creating buttons
 
 def button(text,function):
-    tk.Button
-    (   root,
-        text = text
-        font = ("Arial, 12"),
-        width=25
-        command = function 
-    ).pack (pady = 5)
+    tk.Button(
+        root,
+        text=text,
+        font=("Arial", 12),
+        width=25,
+        command=function
+    ).pack(pady=5)
 
 #main menu
 
@@ -47,21 +70,23 @@ def menu_1():
 
     heading("Welcome to Budget Tracker")
 
-    button("Add Income" , income_1)
-    button("Add Expense", expense1)  
-    button("View Budget Summary", budget_summary )         
+    button("Add Income", income1_gui)
+    button("Add Expense", expense1_gui)
+    button("View Budget Summary", budget_summary)
     button("Exit", root.destroy)
 
 def income1_gui():
     menuclear()
 
-    heading("what type of income is this?")
+    heading("What type of income is this?")
 
-    button("Salary" , 
-           lambda: amount_input("Income","Salary", income_1))
-    button ("Other Income",
-            lambda: amount_input("Income", "Salary", income_1))
-    button ("Back", first_menu)
+    button("Salary",
+           lambda: amount_input("Income", "Salary", income1_gui))
+
+    button("Other Income",
+           lambda: amount_input("Income", "Other Income", income1_gui))
+
+    button("Back", menu_1)
 
 #Expense Menu 
 
@@ -121,8 +146,8 @@ def personal_bills():
 
 #Leisure Bills
 
-def leisure_bills():
-    menuclear():
+def leisure_bills():    
+    menuclear()
 
     heading ("leisure_bills")
 
@@ -140,74 +165,105 @@ def leisure_bills():
 #Savings Menu
 
 def savings_menu():
-    amount_input("Expense", "Savings", expense1,True)
+    amount_input("Expense", "Savings", expense1_gui, True)
 
-#Other expenses menu
+#Other Expense Menu
 
 def otherexpense_menu():
-    amount_input("Expense", "Savings", expense1,True)
+    amount_input("Expense", "Other Expense", expense1_gui, True)
     
-#Amount input screen 
+#Amount input screen
 
-def amount_input(transaction_type, categrory, back_menu, comments = False):
-    menu_clear()
+def amount_input(transaction_type, category, back_menu, comments=False):
+    menuclear()
 
-    heading(categrory.title())
+    heading(category.title())
 
-    tk.label(
+    tk.Label(
         root,
-        text = "Enter the amount of the {}:".format(transaction_type.lower()),
-        font = ("Arial", 12)
+        text="Enter the amount of the {}:".format(transaction_type.lower()),
+        font=("Arial", 12)
     ).pack(pady=5)
 
-    amount_box = tk.Entry(root, font = ("Arial", 12))
+    amount_box = tk.Entry(root, font=("Arial", 12))
     amount_box.pack(pady=5)
     amount_box.focus()
 
+    comments_box = None
     if comments:
-        
         tk.Label(
             root,
-            text = "Enter any comments for this transaction:",
-            font = ("Arial", 12)
+            text="Enter any comments for this transaction:",
+            font=("Arial", 12)
         ).pack(pady=5)
 
-        comments_box = tk.Entry(root, font = ("Arial", 12))
+        comments_box = tk.Entry(root, font=("Arial", 12))
         comments_box.pack(pady=5)
 
-#Saving the entered amount and comments to a CSV file
+    # Saving the entered amount and comments to a CSV file
+    def save():
+        amount_text = amount_box.get()
 
-def save()
-    amount = amount_box.get()
-    if amout.replaced(".","", 1).isdecimal():
-       
-        amount = float(amount)
+        if amount_text.replace(".", "", 1).isdecimal():
+            amount = float(amount_text)
 
-        if amount > 0:
-            savedata(amount, transaction_type, category)
+            if amount > 0:
+                savedata(amount, transaction_type, category)
 
-            messagebox.showinfo(
-            "Success",
-            "The {} of {} has been saved successfully.".format(transaction_type.lower(), amount)
-            )
+                confirmation = (
+                    f"£{amount:.2f} has been added to your "
+                    f"{category.lower()} {transaction_type.lower()}."
+                )
 
-            back_menu()
-            return
+                if comments_box is not None:
+                    comment = comments_box.get()
+                    if comment:
+                        confirmation += f"\nComment: {comment}"
 
-messagebox.showerror(
+                messagebox.showinfo("Success", confirmation)
+                amount_box.delete(0, tk.END)
+                back_menu()
+                return
 
-        "Invalid Input",
-        "Please enter a valid amount greater than 0."
+        messagebox.showerror(
+            "Invalid Input",
+            "Please enter a valid amount greater than 0."
+        )
+
+    button("Save", save)
+    button("Back", back_menu)
+    button("Main Menu", menu_1)
+
+def budget_summary():
+    menuclear()
+
+    heading("Budget Summary")
+
+    output = io.StringIO()
+
+    with redirect_stdout(output):
+        result = viewbudget()
+
+    summary = output.getvalue()
+
+    if not summary and result is not None:
+        summary = str(result)
+
+    summary_box = tk.Text(
+        root,
+        height=12,
+        width=50,
+        font=("Arial", 11)
     )
 
-     confirmation = f"£{amount:.2f} has been added to your {category.lower()} {transaction_type.lower()}."
+    summary_box.pack(pady=10)
+    summary_box.insert(tk.END, summary)
+    summary_box.config(state="disabled")
 
-    if comments:
-
-
-
-
+    button("Back", menu_1)
 
 
+
+menu_1()
     
 root.mainloop()
