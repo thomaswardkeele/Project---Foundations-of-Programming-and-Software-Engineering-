@@ -12,10 +12,6 @@ from tkinter import messagebox
 from contextlib import redirect_stdout
 
 
-
-
-
-
 CSV_FILE = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
     "budgettracker.csv"
@@ -38,7 +34,7 @@ def savedata(amount, transaction_type, category):
 
 #main window
 root = tk.Tk()
-root.geometry("350x350")
+root.geometry("350x400")
 root.title("Budget Tracker")
 
 #clearing a preivous menu
@@ -161,8 +157,6 @@ def leisure_bills():
                lambda:amount_input("Expense", "Other", leisure_bills))
 
     button("Back", expense1_gui)
-
-#Savings Menu
 
 def savings_menu():
     amount_input("Expense", "Savings", expense1_gui, True)
