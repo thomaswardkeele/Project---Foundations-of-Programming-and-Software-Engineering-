@@ -1,27 +1,27 @@
 #I have used Gen AI for the purposes of checking and my reviewing my work in this assessment.
 
-# Importing CSV 
 import csv
 from pathlib import Path
 from datetime import date, datetime
-from matplotlib.pylab import choice, sort
 
 BASE_DIR = Path(__file__).resolve().parent
 CSV_FILE = BASE_DIR / "budgettracker.csv"
 DEMO_CSV_FILE = BASE_DIR / "DEMO_CSV_FILE.csv"
 
-demo_mode = False  # Global variable to track the selected mode (Normal or Demo)
+demo_mode = False  
+""" Global variable to track the selected mode (Normal or Demo)"""
 
 #Saving data to CSV 
 
-def savedata(amount, transaction_type ,category):
+def savedata(amount, transaction_type ,category,):
     transaction_date = date.today().strftime("%d/%m/%Y")
 
     file_exists = CSV_FILE.exists()
 
     with open(CSV_FILE, "a", newline="") as f:   
         writer = csv.writer(f)  
-        writer.writerow([amount, transaction_type, category, transaction_date])  # list created with the amount of money inputted, type is sub category, category is type of income/expense  and date 
+        writer.writerow([amount, transaction_type, category, transaction_date])  
+#list created with the amount of money inputted, type is sub category, category 2 is type of income/expense  and date
 
 
 #Reading CSV
@@ -47,32 +47,41 @@ def budget_summary():
             elif transaction_type == "expense":
                 expensetotal += amount
 
-            balance = incometotal - expensetotal
+            RF = incometotal - expensetotal
 
     print("       Budget Summary        ")
         
     print("Total Income:     £" + str(incometotal))
     print("Total Expenses:   £" + str(expensetotal))
     print("")
-    print("Money Remaining:  £" + str(balance))
+    print("Remaining Funds:  £" + str(f"{RF:.2f}"))
 
 #Function to sort the budget summary into income and expesenes seperately. The data is sorted by time in decending order.
 
 def sort_summary():
     data = read_csv()
     data.sort(key=lambda x: datetime.strptime(x[3], "%d/%m/%Y"), reverse=True)
-    """This is to read of relevant CSV and sort by date in decending order."""
+    #This is to read of relevant CSV and sort by date in decending order.
 
     print("\n            Income          ") 
     for row in data:
         if row[1].lower() == "income":
             print(row[3], row[2], row[1], "£" + f"{float(row[0]):.2f}")
+
+    sum_income = sum(float(row[0]) for row in data if row[1].lower() == "income")
+    print("")
+    print("Total Income: £" + f"{sum_income:.2f}")
+
     print("\n            Expenses           ")
     for row in data:
         if row[1].lower() == "expense":
             print(row[3], row[2], row[1], "£" + f"{float(row[0]):.2f}")
 
-# This to change between demo mode and normal mode. In demo mode, the CSV file will be a prefilled CSV with sample data to test date and catergry sorting functionality.In Normal mode, data will only be present if entered on the tracker.
+    sum_expenses = sum(float(row[0]) for row in data if row[1].lower() == "expense")
+    print("")
+    print("Total Expenses: £" + f"{sum_expenses:.2f}")
+
+#Normal mode/Demo mode switch. 
 
 def select_mode():
     global demo_mode
@@ -80,7 +89,7 @@ def select_mode():
     print("1 Normal Mode")
     print("2 Demo Mode")   
 
-    mode_choice = input("Enter your choice: ")
+    mode_choice = input("Please Select a mode: ")
     if mode_choice == "1":
         demo_mode = False
     elif mode_choice == "2":
@@ -88,6 +97,9 @@ def select_mode():
     else:
         print("Please select a valid option. Enter 1 for Normal Mode or 2 for Demo Mode.")
 
+"""This to change between demo mode and normal mode. In demo mode, the CSV file will be a prefilled CSV with sample data to test date and catergry sorting functionality.In Normal mode, data will only be present if entered on the tracker."""
+
+#Reading CSV file to display data in the budget summary and sort summary functions.
 def read_csv():
     data = []
 
@@ -103,6 +115,7 @@ def read_csv():
             data = list(read)
 
     return data
+
 # Introduction
 
 
@@ -112,7 +125,7 @@ def first_menu():
         print("1 Add Income")
         print("2 Add Expense")
         print("3 View Budget Summary")
-        print("4 View Budgets by Date or Category")
+        print("4 View Budgets by Income and Expenses")
         print("5 Exit")
 
     #Functions to be called on: 
@@ -128,7 +141,7 @@ def income_1():
 
         incomechoice = int(input(""))
         if incomechoice == 1:
-            salary = float(input("Please enter the amount of your salary: "))
+            salary = float(input("Please enter the amount of your monthly salary: "))
             savedata(salary, "Income", "Salary")
             print("£",salary, "has been added to your tracker. Please press a button to continue" )
             
@@ -281,7 +294,7 @@ def leisure_bills():
         elif leisure_bills == 2:
             print("You have selected Clothes")
             clothes = float(input("Please enter the amount of your clothes expenses: "))
-            savedata(clothes, "Expense", "CLothes")
+            savedata(clothes, "Expense", "Clothes")
             print("£", clothes, "has been added to your budget tracker.")
         elif leisure_bills == 3:
             print("You have selected Hobbies")
@@ -301,21 +314,17 @@ def leisure_bills():
 def savings():
         print("You have selected savings.")
         savings = float(input("Please enter the amount of your savings: "))
-        savingscomment = input("Please enter a comment for your savings: ")
         savedata(savings, "Expense" ,"savings")
-        print ("£" + str(savings) + "0" +" " + ": "+ savingscomment + " has been put into Savings") 
+        print(f"£{savings:.2f} has been put into Savings")
 
 #other expense menu
 
 def otherexpense():
         print ("You have selected other expenses.")
         others = float(input("Please enter what other expenses you have: "))
-        otherscomment = input("Please enter a comment for this expense: ")
         savedata(others, "Expense", "Other Expense")
-        print ("£" + str(others) + "0" + " " + ": " + otherscomment + " has been put into Other Expenses")
+        print(f"£{others:.2f} has been put into Other Expenses")
 
-
-        
         
         
 #Navigation menu
@@ -354,6 +363,3 @@ if __name__ == "__main__":
         elif menu == "5":
             print("You have exited Budget Tracker!")
             break
-
-    
-    first_menu()
