@@ -1,5 +1,3 @@
-#I have used Gen AI for the purposes of checking and my reviewing my work in this assessment.
-
 import csv
 from pathlib import Path
 from datetime import date, datetime
@@ -14,22 +12,21 @@ demo_mode = False
 #Saving data to CSV 
 
 def savedata(amount, transaction_type ,category,):
-    transaction_date = date.today().strftime("%d/%m/%Y")
+    transaction_date = date.today().strftime("%d/%m/%Y")    
 
-    file_exists = CSV_FILE.exists()
-
-    with open(CSV_FILE, "a", newline="") as f:   
+    with open(CSV_FILE, "a", newline="") as f:    
         writer = csv.writer(f)  
         writer.writerow([amount, transaction_type, category, transaction_date])  
-#list created with the amount of money inputted, type is sub category, category 2 is type of income/expense  and date
+
+"""list created with the amount of money inputted, type is sub category, category 2 is type of income/expense  and date"""
 
 
-#Reading CSV
+#This function is to display the budget summary. It calculates the total income, total expenses, and remaining funds based on the data in the CSV file. The results are printed to the console.
 
 def budget_summary():
     incometotal = 0.0
     expensetotal = 0.0
-    
+
     read = read_csv()
 
     for row in read:
@@ -49,10 +46,10 @@ def budget_summary():
 
             RF = incometotal - expensetotal
 
-    print("       Budget Summary        ")
+    print("       Budget Summary        ")  
         
-    print("Total Income:     £" + str(incometotal))
-    print("Total Expenses:   £" + str(expensetotal))
+    print("Total Income:     £" + str(f"{incometotal:.2f}"))
+    print("Total Expenses:   £" + str(f"{expensetotal:.2f}"))
     print("")
     print("Remaining Funds:  £" + str(f"{RF:.2f}"))
 
@@ -63,7 +60,7 @@ def sort_summary():
     data.sort(key=lambda x: datetime.strptime(x[3], "%d/%m/%Y"), reverse=True)
     #This is to read of relevant CSV and sort by date in decending order.
 
-    print("\n            Income          ") 
+    print("\n            Income          ")
     for row in data:
         if row[1].lower() == "income":
             print(row[3], row[2], row[1], "£" + f"{float(row[0]):.2f}")
@@ -72,7 +69,7 @@ def sort_summary():
     print("")
     print("Total Income: £" + f"{sum_income:.2f}")
 
-    print("\n            Expenses           ")
+    print("\n            Expenses           ")  
     for row in data:
         if row[1].lower() == "expense":
             print(row[3], row[2], row[1], "£" + f"{float(row[0]):.2f}")
@@ -100,8 +97,10 @@ def select_mode():
 """This to change between demo mode and normal mode. In demo mode, the CSV file will be a prefilled CSV with sample data to test date and catergry sorting functionality.In Normal mode, data will only be present if entered on the tracker."""
 
 #Reading CSV file to display data in the budget summary and sort summary functions.
+
 def read_csv():
     data = []
+    """Data is initialised as an empty list to store the data read from the CSV file."""
 
 
     if CSV_FILE.exists():
@@ -116,10 +115,8 @@ def read_csv():
 
     return data
 
-# Introduction
+# Navigating through the first menu option. 
 
-
-    # Navigating through the first menu option
 def first_menu():
 
         print("1 Add Income")
@@ -128,9 +125,9 @@ def first_menu():
         print("4 View Budgets by Income and Expenses")
         print("5 Exit")
 
-    #Functions to be called on: 
 
-    # Adding incomes by naviating through the second income menu option 
+# Adding incomes by naviating through the second income menu option 
+
 def income_1():
         print("Please first enter your income.")
         print("What type of income is this?")
@@ -143,15 +140,16 @@ def income_1():
         if incomechoice == 1:
             salary = float(input("Please enter the amount of your monthly salary: "))
             savedata(salary, "Income", "Salary")
-            print("£",salary, "has been added to your tracker. Please press a button to continue" )
-            
+            print(f"£{salary:.2f} has been added to your tracker. Please press a button to continue")
+
         elif incomechoice == 2:
             otherincome = float(input("Please enter the amount of your other income: "))
             savedata(otherincome, "Income", "Other Income")
-            print("£",otherincome, "has been added to your tracker. Please press a button to continue")
+            print(f"£{otherincome:.2f} has been added to your tracker. Please press a button to continue")
             
         else:
-            first_menu()
+            print("Invalid option selected. Returning to main menu.")
+
 
 def income_2():
         income_2 = int(input(""))
@@ -201,37 +199,37 @@ def housing_bills():
             print("You have selected Rent")
             rent = float(input("Please enter your Rent:"))
             savedata(rent, "Expense", "Rent")
-            print("£", rent, "has been added to your budget tracker." )
+            print(f"£{rent:.2f} has been added to your budget tracker." )
 
         elif housing_bills == 2:
             print ("You have selected Electricity.")
             electricity = float(input("Please enter the amount for your Electricity:"))
             savedata(electricity,"Expense","Electricity")
-            print("£", electricity, "has been added to your budget tracker.")
+            print(f"£{electricity:.2f} has been added to your budget tracker.")
 
         elif housing_bills == 3:
             print ("You have selected Gas.")
             gas = float(input("Please enter the amount for your Gas:"))
             savedata(gas, "Expense", "Gas" )
-            print("£", gas, "has been added to your budget tracker.")
+            print(f"£{gas:.2f} has been added to your budget tracker.")
 
         elif housing_bills == 4:
             print ("You have selected Council Tax.")
             council_tax = float(input("Please enter the amount for your Council Tax:"))
             savedata(council_tax,"Expense", "Council Tax")
-            print("£", council_tax, "has been added to your budget tracker.")
+            print(f"£{council_tax:.2f} has been added to your budget tracker.")
 
         elif housing_bills == 5:
             print ("You have selected Water.")
             water = float(input("Please enter the amount for your Water:"))
             savedata(water, "Expense", "Water")
-            print("£", water, "has been added to your budget tracker.")
+            print(f"£{water:.2f} has been added to your budget tracker.")
 
         elif housing_bills == 6:
             print ("You have selected Other.")
             otherh = float(input("Please enter the amount for your another type of Housing Bill:"))
             savedata(otherh, "Expense", "Other Housing Bill")
-            print("£", otherh, "has been added to your budget tracker.")
+            print(f"£{otherh:.2f} has been added to your budget tracker.")
 
         else:
             print("Invalid option selected. Please select a number between 1 - 6")
@@ -251,29 +249,30 @@ def personal_bills():
             print("You have selected phone.")
             phone = float(input("Please enter the amount of your phone bill: "))
             savedata(phone,"Expense", "Phone")
-            print("£", phone, "has been added to your budget tracker.")
+            print(f"£{phone:.2f} has been added to your budget tracker.")
         elif personal_bills == 2:
             print("You have selected fuel.")
             fuel = float(input("Please enter the amount of your fuel expenses: "))
             savedata(fuel, "Expense", "Fuel")
-            print("£", fuel, "has been added to your budget tracker.")
+            print(f"£{fuel:.2f} has been added to your budget tracker.")
         elif personal_bills == 3:
             print("You have selected subscriptions.")
             subscriptions = float(input("Please enter the amount of your subscriptions: "))
             savedata(subscriptions, "Expense", "Subscrptions")
-            print("£", subscriptions, "has been added to your budget tracker.")
+            print(f"£{subscriptions:.2f} has been added to your budget tracker.")
         elif personal_bills == 4:
             print("You have selected food.")
             food = float(input("Please enter the amount of your food expenses: "))
             savedata(food, "Expense", "Food")
-            print("£", food, "has been added to your budget tracker.")
+            print(f"£{food:.2f} has been added to your budget tracker.")
         elif personal_bills == 5:
             print ("You have selected other.")
-            otherp = float(input("Please enter the amount for your Council Tax."))
+            otherp = float(input("Please enter the amount for your Other Personal Bills."))
             savedata(otherp, "Expense", "Other Personal Bills")
-            print("£", otherp, "has been added to your budget tracker.")
+            print(f"£{otherp:.2f} has been added to your budget tracker.")
                 
         else :
+
             print("Invalid option selected. Please select a number between 1 - 5")
 
     #Leisure bill menu 
@@ -290,22 +289,22 @@ def leisure_bills():
             print("You have selected Entertaintment")
             entertaintment = float(input("Please enter the amount of your entertaintment expenses: "))
             savedata(entertaintment, "Expense", "Entertainment")
-            print("£", entertaintment, "has been added to your budget tracker.")
+            print(f"£{entertaintment:.2f} has been added to your budget tracker.")
         elif leisure_bills == 2:
             print("You have selected Clothes")
             clothes = float(input("Please enter the amount of your clothes expenses: "))
             savedata(clothes, "Expense", "Clothes")
-            print("£", clothes, "has been added to your budget tracker.")
+            print(f"£{clothes:.2f} has been added to your budget tracker.")
         elif leisure_bills == 3:
             print("You have selected Hobbies")
             hobbies = float(input("Please enter the amount of your hobbies expenses: "))
             savedata(hobbies,"Expense" , "Hobbies")
-            print("£", hobbies, "has been added to your budget tracker.")
+            print(f"£{hobbies:.2f} has been added to your budget tracker.")
         elif leisure_bills == 4:
             print("You have selected Other")
             otherl = float(input("Please enter the amount of any other expenses: "))
             savedata(otherl, "Expense", "Other Leisure" )
-            print("£", otherl, "has been added to your budget tracker.")
+            print(f"£{otherl:.2f} has been added to your budget tracker.")
         else:
             print("Invalid option selected. Please select a number between 1 - 4")
 
@@ -363,3 +362,5 @@ if __name__ == "__main__":
         elif menu == "5":
             print("You have exited Budget Tracker!")
             break
+
+#I have used Gen AI for the purposes of checking and my reviewing work in this assessment.

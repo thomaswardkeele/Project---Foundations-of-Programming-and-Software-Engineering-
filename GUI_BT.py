@@ -1,22 +1,18 @@
 import csv
+from pathlib import Path
 import io
-import os
 import tkinter as tk
-from datetime import date
-from unicodedata import category
-
-from budget_tracker import(
-    savedata, budget_summary as viewbudget
-)
 from tkinter import messagebox
+from datetime import date
+from budget_tracker import( budget_summary as viewbudget)
 from contextlib import redirect_stdout
 
-
-CSV_FILE = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)),
-    "budgettracker.csv"
-)
+BASE_DIR = Path(__file__).resolve().parent
+CSV_FILE = BASE_DIR / "budgettracker.csv"
 print(CSV_FILE)
+
+
+#This function saves the data to a CSV file. It takes in the amount, transaction type, and category as parameters. 
 
 def savedata(amount, transaction_type, category):
 
@@ -32,23 +28,23 @@ def savedata(amount, transaction_type, category):
         ])
 
 
-#main window
+#Main window
 root = tk.Tk()
 root.geometry("350x400")
 root.title("Budget Tracker")
 
-#clearing a preivous menu
+#Clearing the previous menu
 
 def menuclear():    
     for widget in root.winfo_children():
         widget.destroy()
 
-#creating headings
+#Creating headings
 
 def heading(text):
     tk.Label(root, text=text, font=("Arial", 16)).pack(pady=15)
 
-#creating buttons
+#Creating buttons
 
 def button(text,function):
     tk.Button(
@@ -70,6 +66,8 @@ def menu_1():
     button("Add Expense", expense1_gui)
     button("View Budget Summary", budget_summary)
     button("Exit", root.destroy)
+
+#Income Menu
 
 def income1_gui():
     menuclear()
@@ -112,15 +110,15 @@ def housing_bills():
     button("Gas",
         lambda: amount_input("Expense", "Gas", housing_bills))
     button("Council Tax",
-        lambda: amount_input("Expense", "Council",housing_bills))
+        lambda: amount_input("Expense", "Council Tax",housing_bills))
     button("Water",
-        lambda: amount_input("Expense", "Council", housing_bills))
+        lambda: amount_input("Expense", "Water", housing_bills))
     button("Other Expense",
-        lambda: amount_input("Expense","Rent", housing_bills))   
+        lambda: amount_input("Expense","Other Expense", housing_bills))   
 
     button ("Back", expense1_gui)
 
-#Personal Bills
+#Personal Bills 
 
 def personal_bills():
     menuclear()
@@ -158,17 +156,19 @@ def leisure_bills():
 
     button("Back", expense1_gui)
 
+#Savings Menu
+
 def savings_menu():
-    amount_input("Expense", "Savings", expense1_gui, True)
+    amount_input("Expense", "Savings", expense1_gui)
 
 #Other Expense Menu
 
 def otherexpense_menu():
-    amount_input("Expense", "Other Expense", expense1_gui, True)
+    amount_input("Expense", "Other Expense", expense1_gui)
     
 #Amount input screen
 
-def amount_input(transaction_type, category, back_menu, comments=False):
+def amount_input(transaction_type, category, back_menu):
     menuclear()
 
     heading(category.title())
@@ -183,18 +183,8 @@ def amount_input(transaction_type, category, back_menu, comments=False):
     amount_box.pack(pady=5)
     amount_box.focus()
 
-    comments_box = None
-    if comments:
-        tk.Label(
-            root,
-            text="Enter any comments for this transaction:",
-            font=("Arial", 12)
-        ).pack(pady=5)
+#Saving the data to the CSV file and displaying a confirmation message
 
-        comments_box = tk.Entry(root, font=("Arial", 12))
-        comments_box.pack(pady=5)
-
-    # Saving the entered amount and comments to a CSV file
     def save():
         amount_text = amount_box.get()
 
@@ -209,11 +199,7 @@ def amount_input(transaction_type, category, back_menu, comments=False):
                     f"{category.lower()} {transaction_type.lower()}."
                 )
 
-                if comments_box is not None:
-                    comment = comments_box.get()
-                    if comment:
-                        confirmation += f"\nComment: {comment}"
-
+            
                 messagebox.showinfo("Success", confirmation)
                 amount_box.delete(0, tk.END)
                 back_menu()
@@ -227,6 +213,8 @@ def amount_input(transaction_type, category, back_menu, comments=False):
     button("Save", save)
     button("Back", back_menu)
     button("Main Menu", menu_1)
+
+#Budget Summary Menu
 
 def budget_summary():
     menuclear()
@@ -261,3 +249,5 @@ def budget_summary():
 menu_1()
     
 root.mainloop()
+
+#I have used Gen AI for the purposes of checking and reviewing my work in this assessment.
