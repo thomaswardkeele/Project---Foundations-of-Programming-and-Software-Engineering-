@@ -87,8 +87,8 @@ The graphical version was developed using Tkinter and allows users to interact w
 
 The GUI reuses the budget summary functionality from the command line version to maintain consistency between the calculations performed by both versions.
 
-**Other files in the repository.**
-Please ignore the files with the names _Budget Tracker text based.py, Budget Tracker.py_ and _base code for GUI.py_ as they do not make any part of the final project. Please only run "python "budget_tracker.py" and "GUI_BT.py". The files had to be renames so  _Budget Tracker text based.py, Budget Tracker.py_ and _base code for GUI.py_ are just test files 
+- CLI: `python budget_tracker.py`
+- GUI: `python GUI_BT.py`
 
 Income can be recorded under the following categories:
 
@@ -151,6 +151,19 @@ Potential improvements to the application include:
 - Graphical representations of expenditure.
 - Setting spending limits and savings targets.
 - Customisable transaction categories.
+
+## Other Files in the Repository
+
+Please ignore the following files, as they do not form part of the final project:
+
+- `Budget Tracker text based.py`
+- `Budget Tracker.py`
+- `base code for GUI.py`
+
+These files were used during the development and testing stages of the application and have been retained as part of the project's development history.
+
+To run the final versions of the application, please use the following commands:
+
 
 ## GenAI Acknowledgement
 
