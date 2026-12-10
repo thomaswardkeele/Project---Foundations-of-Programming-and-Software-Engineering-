@@ -87,7 +87,8 @@ The graphical version was developed using Tkinter and allows users to interact w
 
 The GUI reuses the budget summary functionality from the command line version to maintain consistency between the calculations performed by both versions.
 
-## Transaction Categories
+**Other files in the repository.**
+Please ignore the files with the names _Budget Tracker text based.py, Budget Tracker.py_ and _base code for GUI.py_ as they do not make any part of the final project. Please only run "python "budget_tracker.py" and "GUI_BT.py". The files had to be renames so  _Budget Tracker text based.py, Budget Tracker.py_ and _base code for GUI.py_ are just test files 
 
 Income can be recorded under the following categories:
 
